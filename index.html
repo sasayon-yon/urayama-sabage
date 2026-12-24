@@ -594,7 +594,7 @@ const fin=v=>Number.isFinite(v)?v:0,lst=t=>$('lst').textContent=t||'';
 const put=(c,m)=>{try{if(c?.open)c.send(m)}catch(e){}},toHost=m=>put(hc?.c,m),toAll=(m,ex)=>{for(const[k,l]of links)if(k!==ex)put(l.c,m)},toEv=m=>NET.host?toAll(m):toHost(m);
 const fast=(l,m)=>put(l?.s?.open?l.s:l?.c,m);
 const clean=n=>String(n||'').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,'').trim().slice(0,10)||'ななし';
-function scr(m){if(m)$('title').dataset.m=m;else delete $('title').dataset.m;$('lob').hidden=!m;$('lform').hidden=m!=='form';$('lroom').hidden=m==='form'||!m;$('gcfg').hidden=m!=='guest';$('start').textContent=m==='host'?'試合を始める':'ゲーム開始';$('bye').textContent=m==='form'?'やめる':'部屋を出る'}
+function scr(m){if(m)$('title').dataset.m=m;else delete $('title').dataset.m;$('lob').hidden=!m;$('lform').hidden=m!=='form';$('lroom').hidden=m==='form'||!m;$('gcfg').hidden=m!=='guest';$('start').textContent=m==='host'?'試合を始める':'1人で遊ぶ';$('bye').textContent=m==='form'?'やめる':'部屋を出る'}
 function roster(){$('mem').replaceChildren(...NET.list.map((m,i)=>{const l=document.createElement('li'),s=document.createElement('small');l.textContent=m.name+(m.k===NET.me?'（あなた）':'');const A=m.k===NET.me?vrm:m.A;s.textContent=m.st||(A?'VRMで出場':'標準の兵士');l.append(s);return l}));
   const c=C();$('gcfg').textContent=`${STG[c.sg].n}・${NUM[c.nm]}対${NUM[c.nm]}・${LV[c.lv].n}`}
 const cfg=()=>({sg:pref.sg,nm:pref.nm,lv:pref.lv});
@@ -745,7 +745,7 @@ function loop(now){requestAnimationFrame(loop);if(window.__stop)return;const raw
   // 重い端末では画質を下げる
   if(raw<.5){fr++;if(raw>.028)slow++;if(fr>=90){if(slow>55){if(dpr>1){dpr=Math.max(1,dpr-.35);R.setPixelRatio(dpr);size()}else if(sun.shadow.mapSize.x>1024){sun.shadow.mapSize.set(1024,1024);sun.shadow.map?.dispose();sun.shadow.map=null}}fr=slow=0}}
   if(paused&&!NET.live)return;step(dt);render(dt);if(mode!=='title')hud(dt)}
-onPick=id=>{if(mode==='title'&&id!=='lv')begin('title');lobby()};begin('title');$('start').disabled=false;document.documentElement.dataset.ok=1;$('start').textContent='ゲーム開始';
+onPick=id=>{if(mode==='title'&&id!=='lv')begin('title');lobby()};begin('title');$('start').disabled=false;document.documentElement.dataset.ok=1;$('start').textContent='1人で遊ぶ';
 window.__game={step,render,hud,units,P,flags,begin,inp,pref,path,NET,links,byId,foot,get au(){return{AC,MX}},strike,fall,get covers(){return covers},get s(){return{mode,time,lives,ammo,hits,shots,bbs:bbs.length,info:R.info.render}},set ads(v){adsOn=v}};
 requestAnimationFrame(loop);
 }
