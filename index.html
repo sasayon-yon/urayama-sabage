@@ -63,9 +63,9 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0
   <div class="seg" id="lv" role="group" aria-label="難しさ"></div>
   <p id="gcfg" hidden></p>
   <label class="opt solo"><input type="checkbox" id="auto">敵に照準が合ったら自動で撃つ</label>
-  <div class="row"><button class="go" id="start" disabled>読み込み中…</button><button class="sub" id="vpick">VRMを使う</button></div>
-  <p id="vst" aria-live="polite" hidden></p><input type="file" id="vfile" hidden>
-  <button class="sub wide" id="mp">みんなで遊ぶ（2〜4人）</button>
+  <div class="row"><button class="go" id="start" disabled>読み込み中…</button></div>
+  <input type="file" id="vfile" hidden>
+  <button class="sub wide" id="mp">みんなで遊ぶ</button><button class="sub wide" id="vpick">VRMで遊ぶ</button><p id="vst" aria-live="polite" hidden></p>
   <div id="lob" hidden>
     <div id="lform">
       <label class="fld">名前<input id="nme" type="text" maxlength="10" autocomplete="nickname" placeholder="例：ささよん"></label>
@@ -557,7 +557,7 @@ async function parseVRM(buf){libs??=Promise.all([import('three/addons/loaders/GL
   A.hip=A.b.hips.position.y;A.l1=Math.abs(A.b.leftLowerLeg.position.y)||.4;A.l2=Math.abs(A.b.leftFoot.position.y)||.4;A.hand=H?.getRawBoneNode('rightHand');
   for(const[s,k]of[['left',1],['right',-1]])for(const f of['Index','Middle','Ring','Little'])for(const q of['Proximal','Intermediate']){const b=H?.getNormalizedBoneNode(s+f+q);if(b)b.rotation.z=k*1.05*A.k}
   A.drop=()=>{S.remove(A.g,A.gun);VRMUtils.deepDispose?.(v.scene)};return A}
-function dropVRM(){if(!vrm)return;vrm.drop();vrm=myBuf=null;$('vpick').textContent='VRMを使う'}
+function dropVRM(){if(!vrm)return;vrm.drop();vrm=myBuf=null;$('vpick').textContent='VRMで遊ぶ'}
 async function loadVRM(buf,name,first){
   vst('「'+name+'」を読み込み中…');$('vpick').disabled=true;
   try{const A=await parseVRM(buf);dropVRM();vrm=A;myBuf=buf;
@@ -594,7 +594,7 @@ const fin=v=>Number.isFinite(v)?v:0,lst=t=>$('lst').textContent=t||'';
 const put=(c,m)=>{try{if(c?.open)c.send(m)}catch(e){}},toHost=m=>put(hc?.c,m),toAll=(m,ex)=>{for(const[k,l]of links)if(k!==ex)put(l.c,m)},toEv=m=>NET.host?toAll(m):toHost(m);
 const fast=(l,m)=>put(l?.s?.open?l.s:l?.c,m);
 const clean=n=>String(n||'').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,'').trim().slice(0,10)||'ななし';
-function scr(m){if(m)$('title').dataset.m=m;else delete $('title').dataset.m;$('lob').hidden=!m;$('lform').hidden=m!=='form';$('lroom').hidden=m==='form'||!m;$('gcfg').hidden=m!=='guest';$('start').textContent=m==='host'?'試合を始める':'1人で遊ぶ';$('bye').textContent=m==='form'?'やめる':'部屋を出る'}
+function scr(m){if(m)$('title').dataset.m=m;else delete $('title').dataset.m;$('lob').hidden=!m;$('lform').hidden=m!=='form';$('lroom').hidden=m==='form'||!m;$('gcfg').hidden=m!=='guest';$('start').textContent=m==='host'?'試合を始める':'一人で遊ぶ';$('bye').textContent=m==='form'?'やめる':'部屋を出る'}
 function roster(){$('mem').replaceChildren(...NET.list.map((m,i)=>{const l=document.createElement('li'),s=document.createElement('small');l.textContent=m.name+(m.k===NET.me?'（あなた）':'');const A=m.k===NET.me?vrm:m.A;s.textContent=m.st||(A?'VRMで出場':'標準の兵士');l.append(s);return l}));
   const c=C();$('gcfg').textContent=`${STG[c.sg].n}・${NUM[c.nm]}対${NUM[c.nm]}・${LV[c.lv].n}`}
 const cfg=()=>({sg:pref.sg,nm:pref.nm,lv:pref.lv});
@@ -745,7 +745,7 @@ function loop(now){requestAnimationFrame(loop);if(window.__stop)return;const raw
   // 重い端末では画質を下げる
   if(raw<.5){fr++;if(raw>.028)slow++;if(fr>=90){if(slow>55){if(dpr>1){dpr=Math.max(1,dpr-.35);R.setPixelRatio(dpr);size()}else if(sun.shadow.mapSize.x>1024){sun.shadow.mapSize.set(1024,1024);sun.shadow.map?.dispose();sun.shadow.map=null}}fr=slow=0}}
   if(paused&&!NET.live)return;step(dt);render(dt);if(mode!=='title')hud(dt)}
-onPick=id=>{if(mode==='title'&&id!=='lv')begin('title');lobby()};begin('title');$('start').disabled=false;document.documentElement.dataset.ok=1;$('start').textContent='1人で遊ぶ';
+onPick=id=>{if(mode==='title'&&id!=='lv')begin('title');lobby()};begin('title');$('start').disabled=false;document.documentElement.dataset.ok=1;$('start').textContent='一人で遊ぶ';
 window.__game={step,render,hud,units,P,flags,begin,inp,pref,path,NET,links,byId,foot,get au(){return{AC,MX}},strike,fall,get covers(){return covers},get s(){return{mode,time,lives,ammo,hits,shots,bbs:bbs.length,info:R.info.render}},set ads(v){adsOn=v}};
 requestAnimationFrame(loop);
 }
